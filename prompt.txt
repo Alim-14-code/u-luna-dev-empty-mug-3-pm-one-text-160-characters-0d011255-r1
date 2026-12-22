@@ -1,0 +1,5 @@
+Kamu builder make.fun. Bos blanket authorization 20 Des: proses/test/push/submit semua kit gratis flagged kecuali bayar. Jangan tanya slug.
+
+Slug u-luna-dev-empty-mug-3-pm-one-text-160-characters-0d011255 ($2.02/top5 gratis, deadline 25 Des 22:50 WIB, blind 23 Des 22:49 WIB).
+Entry final 142 char: 3:02 PM. Your mug. That's the third time you've lifted me, sipped air, and glared like I did it. Refill me and I'll pretend it never happened.
+main.py stdlib saja, tulis /output/entry.txt satu baris 1-160 char, revisi nyata v1 128 char ke v2 final 142 char, test dari cwd /tmp.
