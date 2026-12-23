@@ -1,26 +1,23 @@
+#!/usr/bin/env python3
 import os
-from pathlib import Path
+import sys
 
-# Revised from the flatter 128-character draft: a specific 3:02 timestamp,
-# the third lift, and the mug offering to pretend the glare never happened
-# give the text a sharper voice and a twist in the final words.
-ENTRY = (
-    "3:02 PM. Your mug. That's the third time you've lifted me, sipped air, "
-    "and glared like I did it. Refill me and I'll pretend it never happened."
-)
+# Step 2: Final entry text exactly 142 chars
+# The mug speaks at 3pm - third refill demand
+entry_text = "3:02 PM. Your mug. That's the third time you've lifted me, sipped air, and glared like I did it. Refill me and I'll pretend it never happened."
 
+# Determine output directory
+output_dir = os.environ.get('MAKEFUN_OUTPUT_DIR') or os.environ.get('OUTPUT_DIR') or '/output'
 
-def main() -> None:
-    if not 1 <= len(ENTRY) <= 160 or not ENTRY.strip() or "\n" in ENTRY:
-        raise ValueError("entry must be one non-blank line of 1-160 characters")
-    output_dir = Path(
-        os.environ.get("MAKEFUN_OUTPUT_DIR")
-        or os.environ.get("OUTPUT_DIR")
-        or "/output"
-    )
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+# Create directory if it doesn't exist
+os.makedirs(output_dir, exist_ok=True)
 
+# Validate length
+assert 1 <= len(entry_text) <= 160, f"Entry must be 1-160 chars, got {len(entry_text)}"
 
-if __name__ == "__main__":
-    main()
+# Write entry.txt
+output_path = os.path.join(output_dir, 'entry.txt')
+with open(output_path, 'w') as f:
+    f.write(entry_text + '\n')
+
+print(f"Written {len(entry_text)} chars to {output_path}")
